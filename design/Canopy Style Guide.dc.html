@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:#F1EEE2; }
+  @keyframes unfurl {
+    0%   { transform: scaleY(0.04) rotate(-6deg); opacity:0; }
+    55%  { opacity:1; }
+    100% { transform: scaleY(1) rotate(0deg); opacity:1; }
+  }
+  .frond-leaflet{ transform-origin: 50% 100%; animation: unfurl 1.9s cubic-bezier(.22,.61,.36,1) infinite alternate; }
+</style>
+</helmet>
+
+<div style="font-family:'Archivo',sans-serif; color:#0C3A2A; background:#F1EEE2;">
+
+  <!-- ============ COVER ============ -->
+  <section style="background:#0C3A2A; color:#F1EEE2; padding:0; overflow:hidden;">
+    <div style="max-width:1040px; margin:0 auto; padding:72px 48px 0 48px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:.26em; color:#9ED658; text-transform:uppercase;">Monstera deliciosa &middot; Design System</div>
+      <h1 style="font-weight:900; font-size:140px; line-height:.86; letter-spacing:-.035em; text-transform:uppercase; margin:22px 0 0 0;">Canopy<span style="color:#9ED658;">.</span></h1>
+      <div style="display:flex; gap:40px; align-items:flex-end; flex-wrap:wrap; margin:28px 0 0 0;">
+        <p style="font-weight:500; font-size:19px; line-height:1.5; color:rgba(241,238,226,.78); max-width:46ch; margin:0;">Bold &amp; broad. Big confident type, filled green surfaces, and fenestration punched right through the surface as a structural feature. A language for plant care that feels alive.</p>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; line-height:1.9; color:rgba(241,238,226,.55); margin-left:auto;">Version 1.0<br>Updated Jun 2026<br>Direction B</div>
+      </div>
+    </div>
+    <div style="margin-top:56px; height:150px; background:#9ED658; -webkit-mask-image:{{ fenMaskImage }}; mask-image:{{ fenMaskImage }}; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;"></div>
+  </section>
+
+  <!-- ============ 01 PRINCIPLES ============ -->
+  <section style="max-width:1040px; margin:0 auto; padding:80px 48px 32px 48px;">
+    <div style="display:flex; align-items:baseline; gap:16px; border-bottom:2px solid #0C3A2A; padding-bottom:18px; margin-bottom:44px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:#3C7D5E;">01</span>
+      <h2 style="font-weight:800; font-size:40px; text-transform:uppercase; letter-spacing:-.02em; margin:0;">Principles</h2>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:36px;">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9ca99a;">A</div>
+        <h3 style="font-weight:800; font-size:23px; text-transform:uppercase; letter-spacing:-.01em; margin:10px 0 8px 0;">Structural, not decorative</h3>
+        <p style="font-weight:500; font-size:14.5px; line-height:1.55; color:#3a4a40; margin:0;">The split leaf is architecture. Use the fenestration motif to cut and frame, never as surface ornament.</p>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9ca99a;">B</div>
+        <h3 style="font-weight:800; font-size:23px; text-transform:uppercase; letter-spacing:-.01em; margin:10px 0 8px 0;">Loud where it counts</h3>
+        <p style="font-weight:500; font-size:14.5px; line-height:1.55; color:#3a4a40; margin:0;">One extra-bold voice per view. Let Archivo carry weight; keep everything around it quiet and tracked.</p>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9ca99a;">C</div>
+        <h3 style="font-weight:800; font-size:23px; text-transform:uppercase; letter-spacing:-.01em; margin:10px 0 8px 0;">Always growing</h3>
+        <p style="font-weight:500; font-size:14.5px; line-height:1.55; color:#3a4a40; margin:0;">Motion unfurls. Entrances and loaders open upward from the base, the way a new leaf does.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 COLOUR ============ -->
+  <section style="max-width:1040px; margin:0 auto; padding:64px 48px 32px 48px;">
+    <div style="display:flex; align-items:baseline; gap:16px; border-bottom:2px solid #0C3A2A; padding-bottom:18px; margin-bottom:44px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:#3C7D5E;">02</span>
+      <h2 style="font-weight:800; font-size:40px; text-transform:uppercase; letter-spacing:-.02em; margin:0;">Colour</h2>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:14px;">
+      <div>
+        <div style="height:128px; border-radius:3px; background:#F1EEE2; border:1px solid rgba(12,58,42,.18);"></div>
+        <div style="font-weight:700; font-size:15px; margin-top:12px;">Paper</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a6b60; line-height:1.7; margin-top:3px;">#F1EEE2<br>--paper<br><span style="color:#9ca99a;">Backgrounds</span></div>
+      </div>
+      <div>
+        <div style="height:128px; border-radius:3px; background:#0C3A2A;"></div>
+        <div style="font-weight:700; font-size:15px; margin-top:12px;">Ink</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a6b60; line-height:1.7; margin-top:3px;">#0C3A2A<br>--ink<br><span style="color:#9ca99a;">Text, dark UI</span></div>
+      </div>
+      <div>
+        <div style="height:128px; border-radius:3px; background:#14503A;"></div>
+        <div style="font-weight:700; font-size:15px; margin-top:12px;">Surface</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a6b60; line-height:1.7; margin-top:3px;">#14503A<br>--surface<br><span style="color:#9ca99a;">Cards, fills</span></div>
+      </div>
+      <div>
+        <div style="height:128px; border-radius:3px; background:#9ED658;"></div>
+        <div style="font-weight:700; font-size:15px; margin-top:12px;">Sap</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a6b60; line-height:1.7; margin-top:3px;">#9ED658<br>--sap<br><span style="color:#9ca99a;">Primary action</span></div>
+      </div>
+      <div>
+        <div style="height:128px; border-radius:3px; background:#E6402E;"></div>
+        <div style="font-weight:700; font-size:15px; margin-top:12px;">Berry</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a6b60; line-height:1.7; margin-top:3px;">#E6402E<br>--berry<br><span style="color:#9ca99a;">Alerts, accent</span></div>
+      </div>
+    </div>
+    <div style="display:flex; gap:14px; margin-top:24px;">
+      <div style="flex:2; background:#0C3A2A; border-radius:6px; padding:26px 28px;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.18em; color:#9ED658; text-transform:uppercase;">Pairing &mdash; do</div>
+        <p style="font-weight:600; font-size:17px; line-height:1.45; color:#F1EEE2; margin:12px 0 0 0;">Sap on Ink for primary action. Paper on Ink for body. Berry only as a sharp, sparing accent.</p>
+      </div>
+      <div style="flex:1; background:#F7F4EC; border:1px solid rgba(12,58,42,.14); border-radius:6px; padding:26px 28px;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.18em; color:#c0563f; text-transform:uppercase;">Don&rsquo;t</div>
+        <p style="font-weight:600; font-size:15px; line-height:1.45; color:#3a4a40; margin:12px 0 0 0;">Sap text on Paper. Too low-contrast to read.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 TYPOGRAPHY ============ -->
+  <section style="max-width:1040px; margin:0 auto; padding:64px 48px 32px 48px;">
+    <div style="display:flex; align-items:baseline; gap:16px; border-bottom:2px solid #0C3A2A; padding-bottom:18px; margin-bottom:40px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:#3C7D5E;">03</span>
+      <h2 style="font-weight:800; font-size:40px; text-transform:uppercase; letter-spacing:-.02em; margin:0;">Typography</h2>
+    </div>
+    <div style="display:flex; gap:24px; margin-bottom:36px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:240px; background:#9ED658; border-radius:6px; padding:28px 30px;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.18em; color:#1B4A37; text-transform:uppercase;">Display / Headlines</div>
+        <div style="font-weight:900; font-size:72px; line-height:.9; color:#0C3A2A; letter-spacing:-.03em; margin-top:10px;">Aa</div>
+        <div style="font-weight:700; font-size:19px; color:#1B4A37; margin-top:6px;">Archivo</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#27583f; margin-top:4px;">Black 900 &middot; Extra-bold 800 &middot; Bold 700</div>
+      </div>
+      <div style="flex:1; min-width:240px; background:#0C3A2A; border-radius:6px; padding:28px 30px;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.18em; color:#9ED658; text-transform:uppercase;">Labels / Captions / Data</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-weight:500; font-size:66px; line-height:.92; color:#F1EEE2; margin-top:12px;">Aa</div>
+        <div style="font-weight:700; font-size:19px; color:#F1EEE2; margin-top:8px; font-family:'JetBrains Mono',monospace;">JetBrains Mono</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:rgba(241,238,226,.6); margin-top:4px;">Medium 500 &middot; uppercase &middot; tracked .2em</div>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex; align-items:baseline; gap:24px; padding:18px 0; border-top:1px solid rgba(12,58,42,.14);">
+        <div style="font-weight:800; font-size:54px; line-height:1; text-transform:uppercase; letter-spacing:-.025em; flex:1;">Split-leaf</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a6b60; line-height:1.7; width:200px;">Display &middot; 54&ndash;140px<br>800 / 900 &middot; uppercase<br>tracking -.03em</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:24px; padding:18px 0; border-top:1px solid rgba(12,58,42,.14);">
+        <div style="font-weight:800; font-size:36px; line-height:1; text-transform:uppercase; letter-spacing:-.02em; flex:1;">Heading level one</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a6b60; line-height:1.7; width:200px;">H1 &middot; 36px<br>800 &middot; uppercase</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:24px; padding:18px 0; border-top:1px solid rgba(12,58,42,.14);">
+        <div style="font-weight:700; font-size:23px; line-height:1.05; text-transform:uppercase; letter-spacing:-.01em; flex:1;">Heading level two</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a6b60; line-height:1.7; width:200px;">H2 &middot; 23px<br>700 &middot; uppercase</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:24px; padding:18px 0; border-top:1px solid rgba(12,58,42,.14);">
+        <div style="font-weight:500; font-size:17px; line-height:1.5; color:#3a4a40; flex:1; max-width:52ch;">Body large &mdash; native to the tropical forests of Central America, thriving in bright, indirect light and forgiving a missed watering.</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a6b60; line-height:1.7; width:200px;">Body L &middot; 17px<br>500 &middot; 1.5 leading</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:24px; padding:18px 0; border-top:1px solid rgba(12,58,42,.14); border-bottom:1px solid rgba(12,58,42,.14);">
+        <div style="font-family:'JetBrains Mono',monospace; font-weight:500; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#3C7D5E; flex:1;">Label &middot; water in 2 days</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5a6b60; line-height:1.7; width:200px;">Label &middot; 12px mono<br>500 &middot; tracked .2em</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 FENESTRATION ============ -->
+  <section style="max-width:1040px; margin:0 auto; padding:64px 48px 32px 48px;">
+    <div style="display:flex; align-items:baseline; gap:16px; border-bottom:2px solid #0C3A2A; padding-bottom:18px; margin-bottom:40px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:#3C7D5E;">04</span>
+      <h2 style="font-weight:800; font-size:40px; text-transform:uppercase; letter-spacing:-.02em; margin:0;">Fenestration</h2>
+    </div>
+    <p style="font-weight:500; font-size:16px; line-height:1.55; color:#3a4a40; max-width:60ch; margin:0 0 28px 0;">The signature motif: graded oval holes flanking a central midrib, each tilted toward the leaf tip, with open marginal slits cutting in from the edge. Use it as a masked band to divide sections, head a page, or frame an image &mdash; cut from any surface colour.</p>
+    <div style="height:150px; border-radius:4px; background:#14503A; -webkit-mask-image:{{ fenMaskImage }}; mask-image:{{ fenMaskImage }}; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;"></div>
+    <div style="display:flex; gap:16px; margin-top:16px;">
+      <div style="flex:1; height:96px; border-radius:4px; background:#9ED658; -webkit-mask-image:{{ fenMaskImage }}; mask-image:{{ fenMaskImage }}; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;"></div>
+      <div style="flex:1; height:96px; border-radius:4px; background:#E6402E; -webkit-mask-image:{{ fenMaskImage }}; mask-image:{{ fenMaskImage }}; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;"></div>
+      <div style="flex:1; height:96px; border-radius:4px; background:#0C3A2A; -webkit-mask-image:{{ fenMaskImage }}; mask-image:{{ fenMaskImage }}; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;"></div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#9ca99a; margin-top:14px;">Tunable: perforation count &middot; hole size &middot; vein slant &middot; slit depth</div>
+  </section>
+
+  <!-- ============ 05 BUTTONS ============ -->
+  <section style="max-width:1040px; margin:0 auto; padding:64px 48px 32px 48px;">
+    <div style="display:flex; align-items:baseline; gap:16px; border-bottom:2px solid #0C3A2A; padding-bottom:18px; margin-bottom:40px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:#3C7D5E;">05</span>
+      <h2 style="font-weight:800; font-size:40px; text-transform:uppercase; letter-spacing:-.02em; margin:0;">Buttons</h2>
+    </div>
+    <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
+      <button style="border:none; background:#9ED658; color:#0C3A2A; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; padding:14px 26px; border-radius:6px; cursor:pointer; text-transform:uppercase; letter-spacing:.03em;" style-hover="background:#b0e06d;">Water now</button>
+      <button style="border:none; background:#0C3A2A; color:#F1EEE2; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; padding:14px 26px; border-radius:6px; cursor:pointer; text-transform:uppercase; letter-spacing:.03em;" style-hover="background:#14503A;">Secondary</button>
+      <button style="background:transparent; color:#0C3A2A; border:2px solid #0C3A2A; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; padding:12px 24px; border-radius:6px; cursor:pointer; text-transform:uppercase; letter-spacing:.03em;" style-hover="background:#0C3A2A; color:#F1EEE2;">Outline</button>
+      <button style="border:none; background:#E6402E; color:#F1EEE2; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; padding:14px 26px; border-radius:6px; cursor:pointer; text-transform:uppercase; letter-spacing:.03em;" style-hover="background:#f0513f;">Remove plant</button>
+      <button disabled="true" style="border:none; background:rgba(12,58,42,.14); color:rgba(12,58,42,.4); font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; padding:14px 26px; border-radius:6px; text-transform:uppercase; letter-spacing:.03em; cursor:not-allowed;">Disabled</button>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#9ca99a; margin-top:22px; line-height:1.8;">Radius 6px &middot; padding 14&times;26 &middot; weight 700 uppercase &middot; tracking .03em &middot; one primary (Sap) per view</div>
+  </section>
+
+  <!-- ============ 06 COMPONENTS ============ -->
+  <section style="max-width:1040px; margin:0 auto; padding:64px 48px 32px 48px;">
+    <div style="display:flex; align-items:baseline; gap:16px; border-bottom:2px solid #0C3A2A; padding-bottom:18px; margin-bottom:40px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:#3C7D5E;">06</span>
+      <h2 style="font-weight:800; font-size:40px; text-transform:uppercase; letter-spacing:-.02em; margin:0;">Components</h2>
+    </div>
+    <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:24px; align-items:start;">
+      <div style="background:#0C3A2A; border-radius:8px; overflow:hidden;">
+        <div style="height:150px; background-image:repeating-linear-gradient(135deg,#103f2e 0 9px,#16493a 9px 18px); display:flex; align-items:center; justify-content:center;"><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#6d8a78;">leaf photo</span></div>
+        <div style="padding:20px 22px 24px 22px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="display:inline-block; background:#9ED658; color:#0C3A2A; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; padding:4px 9px; border-radius:99px;">Healthy</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#9ED658;">Water in 2 days</span>
+          </div>
+          <div style="font-weight:800; font-size:26px; color:#F1EEE2; text-transform:uppercase; letter-spacing:-.02em; margin-top:14px;">Split-leaf 04</div>
+          <div style="font-weight:500; font-size:13.5px; color:rgba(241,238,226,.6); margin-top:4px;">Monstera deliciosa &middot; bright indirect</div>
+          <button style="margin-top:18px; width:100%; border:none; background:#9ED658; color:#0C3A2A; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; padding:13px; border-radius:6px; cursor:pointer; text-transform:uppercase; letter-spacing:.03em;">Water now</button>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="background:#F7F4EC; border:1px solid rgba(12,58,42,.14); border-radius:8px; padding:22px;">
+          <label style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#5a6b60; display:block; margin-bottom:9px;">Plant name</label>
+          <input value="Split-leaf 04" style="width:100%; font-family:'Archivo',sans-serif; font-weight:600; font-size:15px; color:#0C3A2A; background:#fff; border:1.5px solid rgba(12,58,42,.2); border-radius:6px; padding:12px 14px; outline:none;" style-focus="border-color:#14503A;">
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#5a6b60; margin-bottom:12px;">Status badges</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span style="background:#9ED658; color:#0C3A2A; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:6px 12px; border-radius:99px;">Healthy</span>
+            <span style="background:#0C3A2A; color:#9ED658; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:6px 12px; border-radius:99px;">Thirsty</span>
+            <span style="background:#E6402E; color:#F1EEE2; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:6px 12px; border-radius:99px;">Overdue</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 MOTION ============ -->
+  <section style="max-width:1040px; margin:0 auto; padding:64px 48px 80px 48px;">
+    <div style="display:flex; align-items:baseline; gap:16px; border-bottom:2px solid #0C3A2A; padding-bottom:18px; margin-bottom:40px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:#3C7D5E;">07</span>
+      <h2 style="font-weight:800; font-size:40px; text-transform:uppercase; letter-spacing:-.02em; margin:0;">Motion</h2>
+    </div>
+    <div style="display:flex; gap:32px; align-items:center; background:#F7F4EC; border:1px solid rgba(12,58,42,.14); border-radius:8px; padding:40px;">
+      <div style="display:flex; align-items:flex-end; gap:8px; height:80px;">
+        <div class="frond-leaflet" style="width:16px; height:44px; background:#14503A; border-radius:16px 16px 3px 16px; animation-delay:0s;"></div>
+        <div class="frond-leaflet" style="width:19px; height:72px; background:#9ED658; border-radius:19px 19px 3px 19px; animation-delay:.18s;"></div>
+        <div class="frond-leaflet" style="width:16px; height:50px; background:#14503A; border-radius:16px 16px 16px 3px; animation-delay:.36s;"></div>
+      </div>
+      <div>
+        <h3 style="font-weight:800; font-size:22px; text-transform:uppercase; letter-spacing:-.01em; margin:0 0 8px 0;">Unfurl</h3>
+        <p style="font-weight:500; font-size:14.5px; line-height:1.55; color:#3a4a40; margin:0; max-width:52ch;">Loaders and entrances open upward from the base, scaling on the Y axis with a slight rotation settle. Stagger leaflets by ~180ms. Easing cubic-bezier(.22,.61,.36,1) over ~1.9s.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background:#0C3A2A; color:#F1EEE2; padding:48px;">
+    <div style="max-width:1040px; margin:0 auto; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:16px;">
+      <div style="font-weight:900; font-size:30px; text-transform:uppercase; letter-spacing:-.02em;">Canopy<span style="color:#9ED658;">.</span></div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:rgba(241,238,226,.55); text-align:right; line-height:1.8;">Monstera deliciosa design system<br>v1.0 &middot; Direction B</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;perforations&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 7, &quot;min&quot;: 3, &quot;max&quot;: 11, &quot;tsType&quot;: &quot;number&quot; },
+  &quot;holeSize&quot;: { &quot;editor&quot;: &quot;float&quot;, &quot;default&quot;: 1, &quot;min&quot;: 0.5, &quot;max&quot;: 1.6, &quot;step&quot;: 0.05, &quot;tsType&quot;: &quot;number&quot; },
+  &quot;holeSlant&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 18, &quot;min&quot;: 0, &quot;max&quot;: 38, &quot;tsType&quot;: &quot;number&quot; },
+  &quot;slitDepth&quot;: { &quot;editor&quot;: &quot;float&quot;, &quot;default&quot;: 1, &quot;min&quot;: 0, &quot;max&quot;: 1.5, &quot;step&quot;: 0.05, &quot;tsType&quot;: &quot;number&quot; }
+}">
+class Component extends DCLogic {
+  renderVals() {
+    const P = this.props || {};
+    const N = Math.max(3, Math.round(P.perforations ?? 7));
+    const sz = P.holeSize ?? 1;
+    const slant = P.holeSlant ?? 18;
+    const slit = P.slitDepth ?? 1;
+
+    const W = 480, H = 120, midY = 60, margin = 9;
+    const leftPad = 44, rightPad = W - 44, span = rightPad - leftPad;
+    const halfH = midY - margin;
+    const ribOffset = 6;
+
+    const ell = (cx, cy, rx, ry, rot) =>
+      `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="#000"/>`;
+    const grade = (f) => 0.5 + 0.5 * Math.sin(Math.PI * f);
+
+    let holes = "";
+    [-1, 1].forEach((sgn) => {
+      const rot = sgn < 0 ? slant : -slant;
+      for (let i = 0; i < N; i++) {
+        const f = (i + 0.5) / N;
+        const cx = leftPad + f * span;
+        const g = grade(f);
+        const ry = Math.max(7, halfH * 0.40 * sz * g);
+        const rx = Math.max(4, ry * 0.46);
+        const cy = midY + sgn * (ribOffset + ry * 0.92);
+        holes += ell(cx, cy, rx, ry, rot);
+      }
+      const margY = sgn < 0 ? margin : H - margin;
+      for (let i = 0; i < N - 1; i++) {
+        const f = (i + 1) / N;
+        const cx = leftPad + f * span;
+        const g = grade(f);
+        const ry = halfH * 0.46 * slit * (0.6 + 0.4 * g);
+        const rx = Math.max(2.4, ry * 0.16);
+        const cy = margY - sgn * (ry - 7);
+        holes += ell(cx, cy, rx, ry, rot);
+      }
+    });
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><mask id="fen" maskUnits="userSpaceOnUse"><rect width="${W}" height="${H}" fill="#fff"/>${holes}</mask><rect width="${W}" height="${H}" fill="#000" mask="url(#fen)"/></svg>`;
+    const fenMaskImage = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+    return { fenMaskImage };
+  }
+}
+</script>
+</body>
+</html>

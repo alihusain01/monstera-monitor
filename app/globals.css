@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Canopy design tokens — design/README.md (authoritative). */
+:root {
+  --paper: #f1eee2;
+  --paper-2: #f7f4ec;
+  --ink: #0c3a2a;
+  --surface: #14503a;
+  --leaf: #3c7d5e;
+  --sap: #9ed658;
+  --berry: #e6402e;
+  --ink-on-dark: #f1eee2;
+  --muted: #3a4a40;
+  --meta: #5a6b60;
+  --faint: #9ca99a;
+  --hairline: rgba(12, 58, 42, 0.14);
+}
+
+body {
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mono eyebrow / label — JetBrains Mono, tracked, uppercase. */
+.eyebrow {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* "Unfurl" entrance — opens upward from the base (design/README.md §07). */
+@keyframes unfurl {
+  0% {
+    transform: scaleY(0.04) rotate(-6deg);
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.unfurl {
+  transform-origin: 50% 100%;
+  animation: unfurl 1.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Archivo:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+  body{ margin:0; }
+  @keyframes unfurl {
+    0%   { transform: scaleY(0.04) rotate(-6deg); opacity:0; }
+    55%  { opacity:1; }
+    100% { transform: scaleY(1) rotate(0deg); opacity:1; }
+  }
+  .frond-leaflet{ transform-origin: 50% 100%; animation: unfurl 1.9s cubic-bezier(.22,.61,.36,1) infinite alternate; }
+</style>
+</helmet>
+
+<div style="position:absolute; left:0px; top:0px; width:580px;">
+  <div data-drags-parent="1" style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; color:#5a6b60; padding:0 0 12px 2px; text-transform:uppercase;">A &middot; Glasshouse</div>
+  <div style="background:#F5F2E9; border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.10); overflow:hidden;">
+
+    <div style="padding:40px 40px 28px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.24em; color:#7BBF6A; text-transform:uppercase;">Direction A</div>
+      <div style="font-family:'Newsreader',serif; font-weight:500; font-size:46px; line-height:1.0; color:#0F3D2E; margin-top:10px;">Glasshouse</div>
+      <div style="font-family:'Hanken Grotesk',sans-serif; font-size:15px; line-height:1.5; color:#3a4a40; margin-top:12px; max-width:42ch;">Editorial &amp; refined. Botanical-garden calm with generous air, hairline rules, and a high-contrast serif that carries the headlines.</div>
+    </div>
+
+    <div style="height:1px; background:#0F3D2E; opacity:.12; margin:0 40px;"></div>
+
+    <!-- Colour -->
+    <div style="padding:26px 40px 8px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:#5a6b60; text-transform:uppercase; margin-bottom:16px;">Palette</div>
+      <div style="display:flex; gap:12px;">
+        <div style="flex:1;"><div style="height:54px; border-radius:3px; background:#F5F2E9; border:1px solid rgba(15,61,46,.14);"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Paper<br>#F5F2E9</div></div>
+        <div style="flex:1;"><div style="height:54px; border-radius:3px; background:#0F3D2E;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Ink<br>#0F3D2E</div></div>
+        <div style="flex:1;"><div style="height:54px; border-radius:3px; background:#2D5C45;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Moss<br>#2D5C45</div></div>
+        <div style="flex:1;"><div style="height:54px; border-radius:3px; background:#8FA98C;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Sage<br>#8FA98C</div></div>
+        <div style="flex:1;"><div style="height:54px; border-radius:3px; background:#7BBF6A;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Lime<br>#7BBF6A</div></div>
+      </div>
+    </div>
+
+    <!-- Type -->
+    <div style="padding:26px 40px 4px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:#5a6b60; text-transform:uppercase; margin-bottom:14px;">Type &mdash; Newsreader / Hanken Grotesk</div>
+      <div style="font-family:'Newsreader',serif; font-weight:400; font-size:33px; color:#0F3D2E; line-height:1.04;">Monstera deliciosa</div>
+      <div style="font-family:'Hanken Grotesk',sans-serif; font-size:13px; line-height:1.6; color:#3a4a40; margin-top:10px; max-width:46ch;">Native to the tropical forests of Central America. Thrives in bright, indirect light and forgives a missed watering. Its split leaves let light pass to the canopy below.</div>
+    </div>
+
+    <!-- Motif -->
+    <div style="padding:26px 40px 8px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:#5a6b60; text-transform:uppercase; margin-bottom:14px;">Fenestration &mdash; negative space</div>
+      <div style="height:120px; border-radius:3px; background:#0F3D2E; -webkit-mask-image:{{ fenMaskImage }}; mask-image:{{ fenMaskImage }}; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;"></div>
+    </div>
+
+    <!-- Sample UI + motion -->
+    <div style="padding:26px 40px 40px 40px; display:flex; gap:18px; align-items:stretch;">
+      <div style="flex:1.5; background:#fff; border:1px solid rgba(15,61,46,.12); border-radius:6px; overflow:hidden;">
+        <div style="height:96px; background-image:repeating-linear-gradient(135deg,#e7e3d4 0 9px,#eceadd 9px 18px); display:flex; align-items:center; justify-content:center;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9aa394;">leaf photo</span></div>
+        <div style="padding:14px 16px 16px 16px;">
+          <div style="font-family:'Newsreader',serif; font-size:18px; color:#0F3D2E;">Split-leaf no.4</div>
+          <div style="font-family:'Hanken Grotesk',sans-serif; font-size:11.5px; color:#6a7a6f; margin-top:3px;">Water in 2 days</div>
+          <button style="margin-top:14px; width:100%; border:none; background:#0F3D2E; color:#F5F2E9; font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:12.5px; padding:10px; border-radius:4px; cursor:pointer;">Water now</button>
+        </div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;">
+        <div style="display:flex; align-items:flex-end; gap:5px; height:54px;">
+          <div class="frond-leaflet" style="width:9px; height:30px; background:#2D5C45; border-radius:9px 9px 3px 9px; animation-delay:0s;"></div>
+          <div class="frond-leaflet" style="width:11px; height:46px; background:#7BBF6A; border-radius:11px 11px 3px 11px; animation-delay:.18s;"></div>
+          <div class="frond-leaflet" style="width:9px; height:34px; background:#2D5C45; border-radius:9px 9px 9px 3px; animation-delay:.36s;"></div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.04em; color:#5a6b60; text-align:center; line-height:1.5;">unfurl<br>loaders &amp; entrances</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div style="position:absolute; left:660px; top:0px; width:580px;">
+  <div data-drags-parent="1" style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; color:#5a6b60; padding:0 0 12px 2px; text-transform:uppercase;">B &middot; Canopy</div>
+  <div style="background:#F1EEE2; border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.10); overflow:hidden;">
+
+    <div style="padding:40px 40px 28px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.24em; color:#0C3A2A; text-transform:uppercase;">Direction B</div>
+      <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:54px; line-height:.92; color:#0C3A2A; margin-top:10px; letter-spacing:-.02em; text-transform:uppercase;">Canopy</div>
+      <div style="font-family:'Archivo',sans-serif; font-weight:500; font-size:15px; line-height:1.45; color:#3a4a40; margin-top:14px; max-width:40ch;">Bold &amp; broad. Big confident type, filled green surfaces, and fenestration punched right through as a structural feature.</div>
+    </div>
+
+    <!-- Colour -->
+    <div style="padding:8px 40px 8px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:#5a6b60; text-transform:uppercase; margin-bottom:16px;">Palette</div>
+      <div style="display:flex; gap:10px;">
+        <div style="flex:1;"><div style="height:58px; border-radius:2px; background:#F1EEE2; border:1px solid rgba(12,58,42,.16);"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Paper<br>#F1EEE2</div></div>
+        <div style="flex:1;"><div style="height:58px; border-radius:2px; background:#0C3A2A;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Ink<br>#0C3A2A</div></div>
+        <div style="flex:1;"><div style="height:58px; border-radius:2px; background:#14503A;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Surface<br>#14503A</div></div>
+        <div style="flex:1;"><div style="height:58px; border-radius:2px; background:#9ED658;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Sap<br>#9ED658</div></div>
+        <div style="flex:1;"><div style="height:58px; border-radius:2px; background:#E6402E;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Berry<br>#E6402E</div></div>
+      </div>
+    </div>
+
+    <!-- Type -->
+    <div style="padding:26px 40px 4px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:#5a6b60; text-transform:uppercase; margin-bottom:14px;">Type &mdash; Archivo (extra-bold &rarr; medium)</div>
+      <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:36px; color:#0C3A2A; line-height:.98; text-transform:uppercase; letter-spacing:-.01em;">Monstera<br>Deliciosa</div>
+      <div style="font-family:'Archivo',sans-serif; font-weight:500; font-size:13px; line-height:1.55; color:#3a4a40; margin-top:12px; max-width:44ch;">Native to the tropical forests of Central America. Thrives in bright, indirect light and forgives a missed watering.</div>
+    </div>
+
+    <!-- Motif -->
+    <div style="padding:26px 40px 8px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:#5a6b60; text-transform:uppercase; margin-bottom:14px;">Fenestration &mdash; negative space</div>
+      <div style="height:130px; border-radius:2px; background:#14503A; -webkit-mask-image:{{ fenMaskImage }}; mask-image:{{ fenMaskImage }}; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;"></div>
+    </div>
+
+    <!-- Sample UI + motion -->
+    <div style="padding:26px 40px 40px 40px; display:flex; gap:18px; align-items:stretch;">
+      <div style="flex:1.5; background:#0C3A2A; border-radius:8px; overflow:hidden;">
+        <div style="height:96px; background-image:repeating-linear-gradient(135deg,#103f2e 0 9px,#16493a 9px 18px); display:flex; align-items:center; justify-content:center;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#6d8a78;">leaf photo</span></div>
+        <div style="padding:14px 16px 18px 16px;">
+          <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:19px; color:#F1EEE2; text-transform:uppercase; letter-spacing:-.01em;">Split-leaf 04</div>
+          <div style="font-family:'Archivo',sans-serif; font-weight:500; font-size:11.5px; color:#9ED658; margin-top:3px;">Water in 2 days</div>
+          <button style="margin-top:14px; width:100%; border:none; background:#9ED658; color:#0C3A2A; font-family:'Archivo',sans-serif; font-weight:700; font-size:13px; padding:11px; border-radius:6px; cursor:pointer; text-transform:uppercase; letter-spacing:.02em;">Water now</button>
+        </div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;">
+        <div style="display:flex; align-items:flex-end; gap:6px; height:56px;">
+          <div class="frond-leaflet" style="width:12px; height:32px; background:#14503A; border-radius:12px 12px 3px 12px; animation-delay:0s;"></div>
+          <div class="frond-leaflet" style="width:14px; height:50px; background:#9ED658; border-radius:14px 14px 3px 14px; animation-delay:.18s;"></div>
+          <div class="frond-leaflet" style="width:12px; height:36px; background:#14503A; border-radius:12px 12px 12px 3px; animation-delay:.36s;"></div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.04em; color:#5a6b60; text-align:center; line-height:1.5;">unfurl<br>loaders &amp; entrances</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div style="position:absolute; left:1320px; top:0px; width:580px;">
+  <div data-drags-parent="1" style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; color:#5a6b60; padding:0 0 12px 2px; text-transform:uppercase;">C &middot; Sprout</div>
+  <div style="background:#F7F4EC; border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.10); overflow:hidden;">
+
+    <div style="padding:40px 40px 28px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.24em; color:#84C56B; text-transform:uppercase;">Direction C</div>
+      <div style="font-family:'Figtree',sans-serif; font-weight:700; font-size:48px; line-height:1.0; color:#1B4A37; margin-top:10px; letter-spacing:-.02em;">Sprout</div>
+      <div style="font-family:'Figtree',sans-serif; font-weight:400; font-size:15px; line-height:1.5; color:#43544a; margin-top:12px; max-width:42ch;">Warm &amp; friendly. Soft rounded surfaces, gentle pills, and a humanist sans that makes plant care feel easy and inviting.</div>
+    </div>
+
+    <!-- Colour -->
+    <div style="padding:8px 40px 8px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:#5a6b60; text-transform:uppercase; margin-bottom:16px;">Palette</div>
+      <div style="display:flex; gap:12px;">
+        <div style="flex:1;"><div style="height:54px; border-radius:14px; background:#F7F4EC; border:1px solid rgba(27,74,55,.14);"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Paper<br>#F7F4EC</div></div>
+        <div style="flex:1;"><div style="height:54px; border-radius:14px; background:#1B4A37;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Ink<br>#1B4A37</div></div>
+        <div style="flex:1;"><div style="height:54px; border-radius:14px; background:#3C7D5E;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Leaf<br>#3C7D5E</div></div>
+        <div style="flex:1;"><div style="height:54px; border-radius:14px; background:#84C56B;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Lime<br>#84C56B</div></div>
+        <div style="flex:1;"><div style="height:54px; border-radius:14px; background:#F2C14E;"></div><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#5a6b60; margin-top:7px;">Pollen<br>#F2C14E</div></div>
+      </div>
+    </div>
+
+    <!-- Type -->
+    <div style="padding:26px 40px 4px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:#5a6b60; text-transform:uppercase; margin-bottom:14px;">Type &mdash; Figtree (humanist)</div>
+      <div style="font-family:'Figtree',sans-serif; font-weight:600; font-size:32px; color:#1B4A37; line-height:1.06; letter-spacing:-.01em;">Monstera deliciosa</div>
+      <div style="font-family:'Figtree',sans-serif; font-weight:400; font-size:13px; line-height:1.6; color:#43544a; margin-top:10px; max-width:46ch;">Native to the tropical forests of Central America. Thrives in bright, indirect light and forgives a missed watering. Its split leaves let light pass to the canopy below.</div>
+    </div>
+
+    <!-- Motif -->
+    <div style="padding:26px 40px 8px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:#5a6b60; text-transform:uppercase; margin-bottom:14px;">Fenestration &mdash; negative space</div>
+      <div style="height:120px; border-radius:20px; background:#3C7D5E; -webkit-mask-image:{{ fenMaskImage }}; mask-image:{{ fenMaskImage }}; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;"></div>
+    </div>
+
+    <!-- Sample UI + motion -->
+    <div style="padding:26px 40px 40px 40px; display:flex; gap:18px; align-items:stretch;">
+      <div style="flex:1.5; background:#fff; border:1px solid rgba(27,74,55,.10); border-radius:18px; overflow:hidden; box-shadow:0 6px 18px rgba(27,74,55,.06);">
+        <div style="height:96px; background-image:repeating-linear-gradient(135deg,#e9e5d7 0 9px,#efece0 9px 18px); display:flex; align-items:center; justify-content:center;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9aa394;">leaf photo</span></div>
+        <div style="padding:14px 16px 16px 16px;">
+          <div style="font-family:'Figtree',sans-serif; font-weight:600; font-size:18px; color:#1B4A37;">Split-leaf no.4</div>
+          <div style="font-family:'Figtree',sans-serif; font-weight:400; font-size:11.5px; color:#6a7a6f; margin-top:3px;">Water in 2 days</div>
+          <button style="margin-top:14px; width:100%; border:none; background:#84C56B; color:#143726; font-family:'Figtree',sans-serif; font-weight:600; font-size:13px; padding:11px; border-radius:999px; cursor:pointer;">Water now</button>
+        </div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;">
+        <div style="display:flex; align-items:flex-end; gap:5px; height:54px;">
+          <div class="frond-leaflet" style="width:10px; height:30px; background:#3C7D5E; border-radius:999px 999px 4px 999px; animation-delay:0s;"></div>
+          <div class="frond-leaflet" style="width:12px; height:46px; background:#84C56B; border-radius:999px 999px 4px 999px; animation-delay:.18s;"></div>
+          <div class="frond-leaflet" style="width:10px; height:34px; background:#3C7D5E; border-radius:999px 999px 999px 4px; animation-delay:.36s;"></div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.04em; color:#5a6b60; text-align:center; line-height:1.5;">unfurl<br>loaders &amp; entrances</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;perforations&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 6, &quot;min&quot;: 3, &quot;max&quot;: 11, &quot;tsType&quot;: &quot;number&quot; },
+  &quot;holeSize&quot;: { &quot;editor&quot;: &quot;float&quot;, &quot;default&quot;: 1, &quot;min&quot;: 0.5, &quot;max&quot;: 1.6, &quot;step&quot;: 0.05, &quot;tsType&quot;: &quot;number&quot; },
+  &quot;holeSlant&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 18, &quot;min&quot;: 0, &quot;max&quot;: 38, &quot;tsType&quot;: &quot;number&quot; },
+  &quot;slitDepth&quot;: { &quot;editor&quot;: &quot;float&quot;, &quot;default&quot;: 1, &quot;min&quot;: 0, &quot;max&quot;: 1.5, &quot;step&quot;: 0.05, &quot;tsType&quot;: &quot;number&quot; }
+}">
+class Component extends DCLogic {
+  renderVals() {
+    const P = this.props || {};
+    const N = Math.max(3, Math.round(P.perforations ?? 6));   // holes per side
+    const sz = P.holeSize ?? 1;
+    const slant = P.holeSlant ?? 18;                          // vein tilt toward tip
+    const slit = P.slitDepth ?? 1;                            // marginal split depth
+
+    const W = 480, H = 120, midY = 60, margin = 9;
+    const leftPad = 44, rightPad = W - 44, span = rightPad - leftPad;
+    const halfH = midY - margin;        // usable half-height
+    const ribOffset = 6;                // clear zone around the midrib
+
+    const ell = (cx, cy, rx, ry, rot) =>
+      `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="#000"/>`;
+
+    // smooth size bump — fenestrations largest mid-leaf, tapering to tip & base
+    const grade = (f) => 0.5 + 0.5 * Math.sin(Math.PI * f);
+
+    let holes = "";
+    [-1, 1].forEach((sgn) => {                 // -1 = top half, +1 = bottom half
+      const rot = sgn < 0 ? slant : -slant;    // ellipse major axis leans toward tip
+
+      // interior fenestrations: a row of tilted ovals flanking the midrib
+      for (let i = 0; i < N; i++) {
+        const f = (i + 0.5) / N;
+        const cx = leftPad + f * span;
+        const g = grade(f);
+        const ry = Math.max(7, halfH * 0.40 * sz * g);  // major axis (along vein)
+        const rx = Math.max(4, ry * 0.46);              // minor axis
+        const cy = midY + sgn * (ribOffset + ry * 0.92);
+        holes += ell(cx, cy, rx, ry, rot);
+      }
+
+      // marginal slits: open notches cutting in from the leaf edge, interleaved
+      const margY = sgn < 0 ? margin : H - margin;
+      for (let i = 0; i < N - 1; i++) {
+        const f = (i + 1) / N;
+        const cx = leftPad + f * span;
+        const g = grade(f);
+        const ry = halfH * 0.46 * slit * (0.6 + 0.4 * g);
+        const rx = Math.max(2.4, ry * 0.16);
+        // push the outer end past the edge so the slit reads as an open cut
+        const cy = margY - sgn * (ry - 7);
+        holes += ell(cx, cy, rx, ry, rot);
+      }
+    });
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><mask id="fen" maskUnits="userSpaceOnUse"><rect width="${W}" height="${H}" fill="#fff"/>${holes}</mask><rect width="${W}" height="${H}" fill="#000" mask="url(#fen)"/></svg>`;
+    const fenMaskImage = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+    return { fenMaskImage };
+  }
+}
+</script>
+</body>
+</html>
