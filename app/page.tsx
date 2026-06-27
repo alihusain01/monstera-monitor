@@ -1,33 +1,41 @@
 import AverageMoisture from "@/components/AverageMoisture";
 import SensorCard from "@/components/SensorCard";
+import MoistureChart from "@/components/MoistureChart";
 import { readClient, type Reading } from "@/lib/supabase";
 import { isDevTarget } from "@/lib/config";
-import { toDashboardView } from "@/lib/readings";
+import {
+  toDashboardView,
+  historyPoints,
+  estimateDaysUntilDry,
+  THIRSTY_THRESHOLD,
+} from "@/lib/readings";
 
 // Always reflect fresh data — the dashboard reads the latest reading per load.
 export const dynamic = "force-dynamic";
 
+// ~24h of history at the 5-min cadence; also yields the latest reading.
+const HISTORY_LIMIT = 300;
+
 type LoadResult =
-  | { status: "ok"; reading: Reading | null }
+  | { status: "ok"; readings: Reading[] }
   | { status: "error"; message: string };
 
-async function loadLatest(): Promise<LoadResult> {
+async function loadReadings(): Promise<LoadResult> {
   try {
     const { data, error } = await readClient()
       .from("readings")
       .select("*")
       .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
+      .limit(HISTORY_LIMIT);
     if (error) return { status: "error", message: error.message };
-    return { status: "ok", reading: (data as Reading) ?? null };
+    return { status: "ok", readings: (data as Reading[]) ?? [] };
   } catch (e) {
     return { status: "error", message: (e as Error).message };
   }
 }
 
 export default async function DashboardPage() {
-  const result = await loadLatest();
+  const result = await loadReadings();
   const dev = isDevTarget();
 
   return (
@@ -48,20 +56,37 @@ export default async function DashboardPage() {
 
       {result.status === "error" ? (
         <ConfigError message={result.message} />
-      ) : result.reading === null ? (
+      ) : result.readings.length === 0 ? (
         <EmptyState />
       ) : (
-        <Dashboard reading={result.reading} />
+        <Dashboard readings={result.readings} />
       )}
     </main>
   );
 }
 
-function Dashboard({ reading }: { reading: Reading }) {
-  const view = toDashboardView(reading);
+function Dashboard({ readings }: { readings: Reading[] }) {
+  const latest = readings[0]; // query is newest-first
+  const view = toDashboardView(latest);
+  const points = historyPoints([...readings].reverse()); // oldest-first for the chart
+  const days = estimateDaysUntilDry(points);
+  const low = view.average !== null && view.average < THIRSTY_THRESHOLD;
+
   return (
     <div className="flex flex-col gap-9">
-      <AverageMoisture average={view.average} updatedAt={view.updatedAt} />
+      {low && <ThirstyAlert average={view.average as number} />}
+
+      <AverageMoisture average={view.average} updatedAt={view.updatedAt} daysUntilWater={days} />
+
+      <section>
+        <h2 className="mb-5 font-display text-2xl font-extrabold uppercase tracking-[-0.01em] text-ink">
+          Moisture trend
+        </h2>
+        <div className="rounded-canopy-lg border border-hairline bg-paper-2 p-6">
+          <MoistureChart points={points} />
+        </div>
+      </section>
+
       <section>
         <h2 className="mb-5 font-display text-2xl font-extrabold uppercase tracking-[-0.01em] text-ink">
           Sensor health
@@ -72,6 +97,17 @@ function Dashboard({ reading }: { reading: Reading }) {
           ))}
         </div>
       </section>
+    </div>
+  );
+}
+
+function ThirstyAlert({ average }: { average: number }) {
+  return (
+    <div className="rounded-canopy-lg bg-berry px-6 py-5 text-paper">
+      <p className="eyebrow">Needs water</p>
+      <p className="mt-2 text-lg font-medium">
+        Average soil moisture is {average}%, below the {THIRSTY_THRESHOLD}% threshold. Time to water your Monstera.
+      </p>
     </div>
   );
 }

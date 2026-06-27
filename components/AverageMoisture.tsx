@@ -1,15 +1,17 @@
 import Fenestration from "./Fenestration";
 import Pill from "./Pill";
-import { THIRSTY_THRESHOLD, relativeTime } from "@/lib/readings";
+import { THIRSTY_THRESHOLD, relativeTime, formatWatering } from "@/lib/readings";
 
 // Hero: average soil moisture across active sensors, on an Ink block with the
 // signature Sap fenestration band flush at the bottom.
 export default function AverageMoisture({
   average,
   updatedAt,
+  daysUntilWater,
 }: {
   average: number | null;
   updatedAt: string;
+  daysUntilWater: number | null;
 }) {
   const thirsty = average !== null && average < THIRSTY_THRESHOLD;
   return (
@@ -39,6 +41,15 @@ export default function AverageMoisture({
             ? `Across active sensors · updated ${relativeTime(updatedAt)}`
             : "All sensors offline — no reading"}
         </p>
+
+        {average !== null && (
+          <div className="mt-5 flex items-baseline gap-2 border-t border-paper/15 pt-4">
+            <span className="eyebrow text-sap">Water in</span>
+            <span className="font-display text-xl font-extrabold text-paper">
+              {formatWatering(daysUntilWater)}
+            </span>
+          </div>
+        )}
       </div>
 
       <Fenestration color="var(--sap)" height={120} />

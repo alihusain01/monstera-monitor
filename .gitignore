@@ -35,3 +35,4 @@ yarn-error.log*
 
 # arduino sketch + secrets — kept local, not committed
 arduino/
+.env*

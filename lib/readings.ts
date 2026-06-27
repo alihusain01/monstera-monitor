@@ -43,6 +43,55 @@ export function toDashboardView(reading: Reading): DashboardView {
 // Below this, the plant is considered thirsty / due for watering.
 export const THIRSTY_THRESHOLD = 30;
 
+export type Point = { t: number; avg: number };
+
+// Per-reading average-of-active, as time-series points. `readings` ascending.
+export function historyPoints(readings: Reading[]): Point[] {
+  const points: Point[] = [];
+  for (const r of readings) {
+    const avg = averageOfActive(sensorsFromReading(r));
+    if (avg !== null) points.push({ t: new Date(r.created_at).getTime(), avg });
+  }
+  return points;
+}
+
+// Estimate days until the plant hits THIRSTY_THRESHOLD, from the recent drying
+// trend (least-squares slope of avg vs. time). Returns 0 if already thirsty,
+// null if there isn't enough data or it isn't meaningfully drying.
+// ponytail: linear extrapolation — fine for a slow, near-linear dry-down; if
+// watering cycles need real curve-fitting, swap in a decay model here.
+export function estimateDaysUntilDry(
+  points: Point[],
+  threshold = THIRSTY_THRESHOLD,
+): number | null {
+  if (points.length < 3) return null;
+  const t0 = points[0].t;
+  const xs = points.map((p) => (p.t - t0) / 86_400_000); // days
+  const ys = points.map((p) => p.avg);
+  const n = xs.length;
+  const sx = xs.reduce((a, b) => a + b, 0);
+  const sy = ys.reduce((a, b) => a + b, 0);
+  const sxx = xs.reduce((a, x) => a + x * x, 0);
+  const sxy = xs.reduce((a, x, i) => a + x * ys[i], 0);
+  const denom = n * sxx - sx * sx;
+  if (denom === 0) return null;
+  const slope = (n * sxy - sx * sy) / denom; // %/day, negative when drying
+
+  const latest = ys[ys.length - 1];
+  if (latest <= threshold) return 0; // already thirsty → water now
+  if (slope >= -0.1) return null; // flat or getting wetter → no estimate
+  return (latest - threshold) / -slope;
+}
+
+// "Water now" / "~3.2 days" / "—" for the watering estimate.
+export function formatWatering(days: number | null): string {
+  if (days === null) return "—";
+  if (days <= 0) return "Water now";
+  if (days < 1) return "< 1 day";
+  if (days < 10) return `~${days.toFixed(1)} days`;
+  return `~${Math.round(days)} days`;
+}
+
 // "3 min ago", "2 hours ago", etc.
 export function relativeTime(iso: string, now: Date = new Date()): string {
   const diffMs = now.getTime() - new Date(iso).getTime();
